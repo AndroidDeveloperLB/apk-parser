@@ -15,7 +15,7 @@ object CertificateMetas {
     fun from(certificates: List<X509Certificate>): List<CertificateMeta> {
         val certificateMetas: MutableList<CertificateMeta> = ArrayList(certificates.size)
         for (certificate in certificates) {
-            val certificateMeta = from(certificate)
+            val certificateMeta: CertificateMeta = from(certificate)
             certificateMetas.add(certificateMeta)
         }
         return certificateMetas

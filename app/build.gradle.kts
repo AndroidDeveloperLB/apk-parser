@@ -1,7 +1,6 @@
 import com.android.build.api.dsl.ApplicationExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
-import java.lang.module.ModuleFinder.compose
 
 plugins {
     id("com.android.application")
@@ -19,7 +18,6 @@ extensions.configure<ApplicationExtension> {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        multiDexEnabled = true
     }
 
     buildTypes {

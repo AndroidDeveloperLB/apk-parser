@@ -1,24 +1,12 @@
-package net.dongliu.apk.parser.bean;
-
-import androidx.annotation.NonNull;
+package net.dongliu.apk.parser.bean
 
 /**
  * the permission used by apk
  *
  * @author dongliu
  */
-public class UseFeature {
-    public final String name;
-    public final boolean isRequired;
-
-    public UseFeature(final String name, final boolean required) {
-        this.name = name;
-        this.isRequired = required;
-    }
-
-    @NonNull
-    @Override
-    public String toString() {
-        return this.name;
+class UseFeature(val name: String, val isRequired: Boolean) {
+    override fun toString(): String {
+        return this.name
     }
 }
