@@ -12,7 +12,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.ArrayList;
 import java.util.Enumeration;
@@ -77,9 +76,10 @@ public class ApkFile extends AbstractApkFile implements Closeable {
     @NonNull
     @Override
     protected ByteBuffer fileData() throws IOException {
-        final FileChannel channel = new FileInputStream(this.apkFile).getChannel();
-        final MappedByteBuffer buffer = channel.map(FileChannel.MapMode.READ_ONLY, 0, channel.size());
-        return buffer;
+        try (final FileInputStream fis = new FileInputStream(this.apkFile);
+             final FileChannel channel = fis.getChannel()) {
+            return channel.map(FileChannel.MapMode.READ_ONLY, 0, channel.size());
+        }
     }
 
     /**
@@ -120,7 +120,10 @@ public class ApkFile extends AbstractApkFile implements Closeable {
 
     @Override
     public void close() throws IOException {
-        try (final Closeable superClosable = ApkFile.super::close) {
+        try {
+            this.zf.close();
+        } finally {
+            super.close();
         }
     }
 
