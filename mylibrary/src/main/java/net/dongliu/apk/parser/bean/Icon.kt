@@ -1,65 +1,37 @@
-package net.dongliu.apk.parser.bean;
+package net.dongliu.apk.parser.bean
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import java.io.Serializable;
+import java.io.Serializable
 
 /**
  * The plain file apk icon.
  *
  * @author Liu Dong
  */
-public class Icon implements IconFace, Serializable {
-
-    private static final long serialVersionUID = 8680309892249769701L;
-    @NonNull
-    private final String path;
-    private final int density;
-
-    @Nullable
-    private final byte[] data;
-
-    public Icon(@NonNull final String path, final int density, final @Nullable byte[] data) {
-        this.path = path;
-        this.density = density;
-        this.data = data;
-    }
-
+class Icon(
     /**
      * The icon path in apk file
      */
-    @NonNull
-    @Override
-    public String getPath() {
-        return this.path;
-    }
-
+    override val path: String,
     /**
      * Return the density this icon for. 0 means default icon.
-     * see {@link net.dongliu.apk.parser.struct.resource.Densities} for more density values.
+     * see [net.dongliu.apk.parser.struct.resource.Densities] for more density values.
      */
-    public int getDensity() {
-        return this.density;
-    }
-
-    @Override
-    public boolean isFile() {
-        return true;
-    }
-
+    val density: Int,
     /**
      * Icon data may be null, due to some apk missing the icon file.
      */
-    @Override
-    @Nullable
-    public byte[] getData() {
-        return this.data;
+    override val data: ByteArray?
+) : IconFace, Serializable {
+
+    override val isFile: Boolean
+        get() = true
+
+    override fun toString(): String {
+        return "Icon{path='$path', density=$density, size=${data?.size ?: 0}}"
     }
 
-    @NonNull
-    @Override
-    public String toString() {
-        return "Icon{path='" + this.path + '\'' + ", density=" + this.density + ", size=" + (this.data == null ? 0 : this.data.length) + '}';
+    companion object {
+        @Suppress("unused")
+        private const val serialVersionUID = 8680309892249769701L
     }
 }

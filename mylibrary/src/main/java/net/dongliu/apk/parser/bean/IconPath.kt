@@ -1,46 +1,31 @@
-package net.dongliu.apk.parser.bean;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+package net.dongliu.apk.parser.bean
 
 /**
  * Icon path, and density
  */
-public class IconPath {
+class IconPath @JvmOverloads constructor(
     /**
      * The icon path in apk file
      */
-    @Nullable
-    public final String path;
+    @JvmField
+    val path: String?,
     /**
      * Return the density this icon for. 0 means default icon.
-     * see {@link net.dongliu.apk.parser.struct.resource.Densities} for more density values.
+     * see [net.dongliu.apk.parser.struct.resource.Densities] for more density values.
      */
-    public final int density;
-    
+    @JvmField
+    val density: Int,
     /**
      * The attribute name from which this icon was extracted (e.g. "icon", "roundIcon", "activity-icon")
      */
-    @Nullable
-    public final String attrName;
-
-    public IconPath(final @Nullable String path, final int density) {
-        this(path, density, null);
-    }
-
-    public IconPath(final @Nullable String path, final int density, @Nullable String attrName) {
-        this.path = path;
-        this.density = density;
-        this.attrName = attrName;
-    }
-
-    @NonNull
-    @Override
-    public String toString() {
+    @JvmField
+    val attrName: String? = null
+) {
+    override fun toString(): String {
         return "IconPath{" +
-                "path='" + this.path + '\'' +
-                ", density=" + this.density +
-                ", attrName='" + this.attrName + '\'' +
-                '}';
+                "path='" + path + '\'' +
+                ", density=" + density +
+                ", attrName='" + attrName + '\'' +
+                '}'
     }
 }

@@ -1,30 +1,26 @@
-package net.dongliu.apk.parser.bean;
+package net.dongliu.apk.parser.bean
 
-import androidx.annotation.Nullable;
-
-import java.io.Serializable;
+import java.io.Serializable
 
 /**
  * The icon interface
  */
-public interface IconFace extends Serializable {
+interface IconFace : Serializable {
 
     /**
      * If icon is file resource
      */
-    boolean isFile();
+    val isFile: Boolean
 
     /**
-     * Return the icon file as bytes. This method is valid only when {@link #isFile()} return true.
-     * Otherwise, {@link UnsupportedOperationException} should be thrown.
+     * Return the icon file as bytes. This method is valid only when [isFile] returns true.
+     * Otherwise, [UnsupportedOperationException] should be thrown.
      */
-    @Nullable
-    byte[] getData();
-
+    val data: ByteArray?
 
     /**
-     * Return the icon file path in apk file. This method is valid only when {@link #isFile()} return true.
-     * Otherwise, {@link UnsupportedOperationException} should be thrown.
+     * Return the icon file path in apk file. This method is valid only when [isFile] returns true.
+     * Otherwise, [UnsupportedOperationException] should be thrown.
      */
-    String getPath();
+    val path: String?
 }

@@ -1,53 +1,41 @@
-package net.dongliu.apk.parser.bean;
+package net.dongliu.apk.parser.bean
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import java.io.Serializable;
+import java.io.Serializable
 
 /**
  * Android adaptive icon, from android 8.0
  */
-public class AdaptiveIcon implements IconFace, Serializable {
-    private static final long serialVersionUID = 4185750290211529320L;
+class AdaptiveIcon(
     /**
      * The foreground icon
      */
-    @Nullable
-    public final Icon foreground;
+    @JvmField
+    val foreground: Icon?,
     /**
      * The background icon
      */
-    @Nullable
-    public final Icon background;
+    @JvmField
+    val background: Icon?
+) : IconFace, Serializable {
 
-    public AdaptiveIcon(@Nullable final Icon foreground, @Nullable final Icon background) {
-        this.foreground = foreground;
-        this.background = background;
-    }
+    override val isFile: Boolean
+        get() = (foreground != null && foreground.isFile)
 
-    @NonNull
-    @Override
-    public String toString() {
+    override val data: ByteArray?
+        get() = foreground?.data
+
+    override val path: String?
+        get() = foreground?.path
+
+    override fun toString(): String {
         return "AdaptiveIcon{" +
-                "foreground=" + this.foreground +
-                ", background=" + this.background +
-                '}';
+                "foreground=" + foreground +
+                ", background=" + background +
+                '}'
     }
 
-    @Override
-    public boolean isFile() {
-        return this.foreground != null && this.foreground.isFile();
-    }
-
-    @Override
-    @Nullable
-    public byte[] getData() {
-        return this.foreground != null ? this.foreground.getData() : null;
-    }
-
-    @Override
-    public String getPath() {
-        return this.foreground != null ? this.foreground.getPath() : null;
+    companion object {
+        @Suppress("unused")
+        private const val serialVersionUID = 4185750290211529320L
     }
 }
