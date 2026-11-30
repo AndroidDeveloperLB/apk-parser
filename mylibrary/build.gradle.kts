@@ -12,9 +12,8 @@ extensions.configure<LibraryExtension> {
     compileSdk = 37
 
     defaultConfig {
-        minSdk = 23
+        minSdk = 24
         consumerProguardFiles("src/main/keepRules/consumer.keep")
-        multiDexEnabled = true
     }
     lint {
         targetSdk = 37
@@ -55,11 +54,11 @@ tasks.withType<KotlinJvmCompile>().configureEach {
 dependencies {
     implementation(fileTree("libs") { include("*.jar") })
 //   https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on https://central.sonatype.com/artifact/org.bouncycastle/bcprov-jdk18on
-    implementation("org.bouncycastle:bcprov-jdk18on:1.85")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87")
     //   https://mvnrepository.com/artifact/org.bouncycastle/bcpkix-jdk18on
-    implementation("org.bouncycastle:bcpkix-jdk18on:1.85")
+    implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
 //    https://mvnrepository.com/artifact/androidx.annotation/annotation
-    implementation("androidx.annotation:annotation:1.10.0")
+    implementation("androidx.annotation:annotation:1.11.0")
 }
 
 afterEvaluate {
